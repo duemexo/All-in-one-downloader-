@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-In-One Downloader Pro | Download Videos from Any Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #ff00e4;
+            --accent: #00ff9d;
+            --dark: #0a0a14;
+            --light: #f0f0ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 228, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* **Neon Glow Header** */
+        header {
+            position: relative;
+            padding: 3rem 0;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            letter-spacing: 2px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        .tagline {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* **Holographic Downloader Card** */
+        .downloader-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(0, 242, 255, 0.1),
+                0 0 60px rgba(255, 0, 228, 0.1);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s ease;
+            margin: 3rem auto;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .downloader-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent,
+                transparent,
+                transparent,
+                var(--primary),
+                transparent,
+                transparent,
+                var(--secondary)
+            );
+            opacity: 0.1;
+            transform: rotate(30deg);
+            animation: shine 6s linear infinite;
+            z-index: -1;
+        }
+        
+        .downloader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(0, 242, 255, 0.2),
+                0 0 80px rgba(255, 0, 228, 0.2);
+        }
+        
+        /* **Input & Button (Cyberpunk Style)** */
+        .input-group {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .url-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+        
+        .download-btn {
+            padding: 16px 35px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: black;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 0, 228, 0.4);
+        }
+        
+        /* **Platform Icons (Hover Effects)** */
+        .platforms {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .platform {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .platform:hover {
+            transform: translateY(-8px) scale(1.1);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .platform i {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* **Features Grid (Neon Cards)** */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .feature-card {
+            background: var(--glass);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        
+        /* **Floating Particles (Background Effects)** */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.3;
+            z-index: -1;
+            filter: blur(1px);
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        /* **Animations** */
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(0, 242, 255, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(0, 242, 255, 0.6), 0 0 30px rgba(255, 0, 228, 0.3); }
+            100% { text-shadow: 0 0 15px rgba(0, 242, 255, 0.4); }
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        /* **Footer (Neon Bottom Bar)** */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-links a {
+            color: var(--primary);
+            margin: 0 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        
+        /* **Responsive Design** */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .url-input {
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+            
+            .download-btn {
+                border-radius: 50px;
+                width: 100%;
+            }
+            
+            .platform {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particle" style="width: 300px; height: 300px; top: -100px; left: -100px; animation-delay: 0s;"></div>
+    <div class="particle" style="width: 200px; height: 200px; bottom: 50px; right: -50px; animation-delay: 2s;"></div>
+    <div class="particle" style="width: 150px; height: 150px; top: 30%; right: 10%; animation-delay: 4s;"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1 class="logo">ALL-IN-ONE DOWNLOADER PRO</h1>
+            <p class="tagline">Download videos from YouTube, Instagram, TikTok, and more in 4K!</p>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Downloader Card -->
+        <div class="downloader-card">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--light);">PASTE VIDEO URL BELOW</h2>
+            <div class="input-group">
+                <input type="text" class="url-input" placeholder="https://youtube.com/watch?v=..." id="videoUrl">
+                <button class="download-btn" id="downloadBtn"><i class="fas fa-download"></i> DOWNLOAD</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1.5rem; color: rgba(255, 255, 255, 0.7);">
+                <p>Supports: MP4, WEBM, MP3, 1080p, 4K, 8K</p>
+                <p>No watermarks • Unlimited downloads</p>
+            </div>
+        </div>
+        
+        <!-- Platform Icons -->
+        <div class="platforms">
+            <div class="platform" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <div class="platform" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="platform" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </div>
+            <div class="platform" title="Facebook">
+                <i class="fab fa-facebook"></i>
+            </div>
+            <div class="platform" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <div class="platform" title="Pinterest">
+                <i class="fab fa-pinterest"></i>
+            </div>
+            <div class="platform" title="Vimeo">
+                <i class="fab fa-vimeo-v"></i>
+            </div>
+            <div class="platform" title="Dailymotion">
+                <i class="fab fa-dailymotion"></i>
+            </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">ULTRA FAST</h3>
+                <p>Download videos at lightning speed with no speed limits or throttling.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="feature-title">PRIVATE & SECURE</h3>
+                <p>No logs, no tracking. Your downloads stay completely anonymous.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3 class="feature-title">NO WATERMARKS</h3>
+                <p>Download TikTok/Instagram videos without annoying watermarks.</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2023 All-In-One Downloader Pro. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // **Download Button Logic**
+            const downloadBtn = document.getElementById('downloadBtn');
+            const videoUrl = document.getElementById('videoUrl');
+            
+            downloadBtn.addEventListener('click', function() {
+                const url = videoUrl.value.trim();
+                
+                if(!url) {
+                    alert('Please enter a valid video URL!');
+                    return;
+                }
+                
+                // Simulate processing
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSING...';
+                downloadBtn.style.opacity = '0.8';
+                
+                setTimeout(() => {
+                    downloadBtn.innerHTML = '<i class="fas fa-download"></i> DOWNLOAD';
+                    downloadBtn.style.opacity = '1';
+                    alert('Video ready for download! (Demo)');
+                }, 2000);
+            });
+            
+            // **Platform Click Handlers**
+            document.querySelectorAll('.platform').forEach(platform => {
+                platform.addEventListener('click', function() {
+                    const platformName = this.getAttribute('title');
+                    videoUrl.placeholder = `Paste ${platformName} URL here...`;
+                    videoUrl.focus();
+                });
+            });
+            
+            // **Generate Floating Particles**
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 100 + 50;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                document.body.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
